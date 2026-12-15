@@ -2,22 +2,42 @@
   "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
   "alerts": [
     {
-      "id": "2026-12-15-price-below-43000",
+      "id": "2026-12-15-price-below-44000",
       "type": "price",
       "op": "<",
-      "value": 43000,
-      "title": "BTC poniżej 43 000",
-      "note": "Dołek z 30 dni → kolejna transza spot, mniejsza niż poprzednia.",
+      "value": 44000,
+      "title": "BTC poniżej 44 000",
+      "note": "Poziom transzy spot (papierowo) → zanotuj wejście, nie dokładaj powyżej.",
+      "priority": 4,
+      "expires": "2026-12-16T05:30:00Z"
+    },
+    {
+      "id": "2026-12-15-price-below-40800",
+      "type": "price",
+      "op": "<",
+      "value": 40800,
+      "title": "BTC poniżej 40 800",
+      "note": "Przebity dołek 30 dni → wstrzymaj kolejne transze, możliwy test 38–40 tys.",
       "priority": 5,
       "expires": "2026-12-16T05:30:00Z"
     },
     {
-      "id": "2026-12-15-price-above-47600",
+      "id": "2026-12-15-price-above-48700",
       "type": "price",
       "op": ">",
-      "value": 47600,
-      "title": "BTC powyżej 47 600",
-      "note": "Opór z 11–13.12 przebity → odbicie się wzmacnia, nie otwieraj shortów.",
+      "value": 48700,
+      "title": "BTC powyżej 48 700",
+      "note": "Przebity opór 13.12 → odbicie się wzmacnia, nie otwieraj shortów, rozważ long po retestcie.",
+      "priority": 4,
+      "expires": "2026-12-16T05:30:00Z"
+    },
+    {
+      "id": "2026-12-15-funding-below-m003",
+      "type": "funding",
+      "op": "<",
+      "value": -0.03,
+      "title": "Funding BTC poniżej −0,03%/8h",
+      "note": "Zatłoczone shorty → ryzyko short squeeze, nie shortuj.",
       "priority": 4,
       "expires": "2026-12-16T05:30:00Z"
     },
@@ -28,18 +48,8 @@
       "op": ">",
       "value": 40,
       "title": "RSI dzienny powyżej 40",
-      "note": "Koniec wyprzedania → oceń przejście na neutralnie.",
+      "note": "Koniec wyprzedania → oceń zmianę oceny na neutralnie.",
       "priority": 3,
-      "expires": "2026-12-16T05:30:00Z"
-    },
-    {
-      "id": "2026-12-15-funding-below-m003",
-      "type": "funding",
-      "op": "<",
-      "value": -0.03,
-      "title": "Funding BTC poniżej −0,03%/8h",
-      "note": "Ryzyko short squeeze → nie otwieraj shortów.",
-      "priority": 4,
       "expires": "2026-12-16T05:30:00Z"
     },
     {
