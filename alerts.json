@@ -74,6 +74,86 @@
       "priority": 3,
       "repeat": true,
       "cooldown_min": 240
+    },
+    {
+      "id": "map-long-43600",
+      "type": "price",
+      "op": "<",
+      "value": 43730,
+      "title": "Złóż teraz: LONG 43 600",
+      "note": "Margin Buy, Limit 43 600, 42% suwaka (~930 USDC), TP 45 700, SL 42 700. Retest dołka 24h; unieważnione przy dziennym zamknięciu < 42 900.",
+      "priority": 5,
+      "expires": "2026-12-22T05:30:00Z"
+    },
+    {
+      "id": "map-long-41000",
+      "type": "price",
+      "op": "<",
+      "value": 41120,
+      "title": "Złóż teraz: LONG 41 000",
+      "note": "Margin Buy, Limit 41 000, 34% suwaka (~750 USDC), TP 43 400, SL 39 900. Test dołka 30 dni (40 810).",
+      "priority": 5,
+      "expires": "2026-12-22T05:30:00Z"
+    },
+    {
+      "id": "map-long-48100-trigger",
+      "type": "price",
+      "op": ">",
+      "value": 48700,
+      "title": "BTC > 48 700: przygotuj LONG na retest 48 100",
+      "note": "Opór przebity. Long dopiero na retest 48 100 (Margin Buy, 39% suwaka, TP 50 400, SL 47 000), gdy dzienne zamknięcie > 48 700.",
+      "priority": 4,
+      "expires": "2026-12-22T05:30:00Z"
+    },
+    {
+      "id": "map-short-47800",
+      "type": "price",
+      "op": ">",
+      "value": 47660,
+      "title": "Złóż teraz: SHORT 47 800",
+      "note": "Margin Sell, Limit 47 800, 42% suwaka (~920 USDC), TP 45 800, SL 48 800. Opór 47 600–48 000; unieważnione, gdy BTC już zamknął dzień > 48 700.",
+      "priority": 5,
+      "expires": "2026-12-22T05:30:00Z"
+    },
+    {
+      "id": "map-short-50600",
+      "type": "price",
+      "op": ">",
+      "value": 50450,
+      "title": "Złóż teraz: SHORT 50 600",
+      "note": "Margin Sell, Limit 50 600, 33% suwaka (~730 USDC), TP 47 800, SL 52 000. Realized price ~51 000 i SMA20 jako opór.",
+      "priority": 5,
+      "expires": "2026-12-22T05:30:00Z"
+    },
+    {
+      "id": "map-short-40500-trigger",
+      "type": "price",
+      "op": "<",
+      "value": 40700,
+      "title": "BTC < 40 700: przygotuj SHORT na retest 40 500",
+      "note": "Dołek 30 dni przebity. Short na retest 40 500 od dołu (Margin Sell, 34% suwaka, TP 38 300, SL 41 600). Wtedy NIE otwieraj longa 41 000.",
+      "priority": 4,
+      "expires": "2026-12-22T05:30:00Z"
+    },
+    {
+      "id": "map-spot-41000",
+      "type": "price",
+      "op": "<",
+      "value": 41000,
+      "title": "Spot: transza 2 przy 41 000",
+      "note": "Akumulacja spot (papierowo): druga transza, MVRV ok. 0,8.",
+      "priority": 3,
+      "expires": "2026-12-31T05:30:00Z"
+    },
+    {
+      "id": "map-spot-38300",
+      "type": "price",
+      "op": "<",
+      "value": 38300,
+      "title": "Spot: transza 3 przy 38 300",
+      "note": "Akumulacja spot (papierowo): trzecia transza, ok. 75% realized price.",
+      "priority": 3,
+      "expires": "2026-12-31T05:30:00Z"
     }
   ]
 }
