@@ -1,0 +1,53 @@
+name: BTC alerts monitor
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Wyślij testowe powiadomienie"
+        type: boolean
+        default: false
+
+concurrency:
+  group: btc-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Test notification
+        if: ${{ inputs.test }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 monitor.py --test
+
+      - name: Check alerts
+        if: ${{ !inputs.test }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LOOP_SECONDS: ${{ vars.LOOP_SECONDS || '270' }}
+          CHECK_INTERVAL: ${{ vars.CHECK_INTERVAL || '60' }}
+        run: python3 monitor.py
+
+      - name: Save state
+        if: ${{ always() && !inputs.test }}
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}

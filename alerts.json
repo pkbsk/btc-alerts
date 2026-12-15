@@ -1,0 +1,69 @@
+{
+  "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
+  "alerts": [
+    {
+      "id": "2026-12-15-price-below-43000",
+      "type": "price",
+      "op": "<",
+      "value": 43000,
+      "title": "BTC poniżej 43 000",
+      "note": "Dołek z 30 dni → kolejna transza spot, mniejsza niż poprzednia.",
+      "priority": 5,
+      "expires": "2026-12-16T05:30:00Z"
+    },
+    {
+      "id": "2026-12-15-price-above-47600",
+      "type": "price",
+      "op": ">",
+      "value": 47600,
+      "title": "BTC powyżej 47 600",
+      "note": "Opór z 11–13.12 przebity → odbicie się wzmacnia, nie otwieraj shortów.",
+      "priority": 4,
+      "expires": "2026-12-16T05:30:00Z"
+    },
+    {
+      "id": "2026-12-15-rsi1d-above-40",
+      "type": "rsi",
+      "interval": "1d",
+      "op": ">",
+      "value": 40,
+      "title": "RSI dzienny powyżej 40",
+      "note": "Koniec wyprzedania → oceń przejście na neutralnie.",
+      "priority": 3,
+      "expires": "2026-12-16T05:30:00Z"
+    },
+    {
+      "id": "2026-12-15-funding-below-m003",
+      "type": "funding",
+      "op": "<",
+      "value": -0.03,
+      "title": "Funding BTC poniżej −0,03%/8h",
+      "note": "Ryzyko short squeeze → nie otwieraj shortów.",
+      "priority": 4,
+      "expires": "2026-12-16T05:30:00Z"
+    },
+    {
+      "id": "move-3pct-1h",
+      "type": "move",
+      "minutes": 60,
+      "value": 3,
+      "title": "BTC: ruch ≥3% w 1h",
+      "note": "Gwałtowny ruch, prawdopodobnie fala likwidacji → poczekaj na uspokojenie przed wejściem.",
+      "priority": 4,
+      "repeat": true,
+      "cooldown_min": 120
+    },
+    {
+      "id": "oi-drop-5pct-4h",
+      "type": "oi_change",
+      "hours": 4,
+      "op": "<",
+      "value": -5,
+      "title": "BTC: OI spadło ≥5% w 4h",
+      "note": "Masowe zamykanie/likwidacje pozycji (Hyperliquid) → panika, czekaj z wejściem.",
+      "priority": 3,
+      "repeat": true,
+      "cooldown_min": 240
+    }
+  ]
+}
