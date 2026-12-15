@@ -207,6 +207,10 @@ def main():
                priority=3, tags=["white_check_mark"])
         return
     state = load_json(STATE_FILE, {})
+    if not state.get("started") and NTFY_TOPIC:
+        notify("Monitor BTC działa ✅", "Pierwsze uruchomienie. Od teraz alerty będą przychodzić tutaj.",
+               priority=3, tags=["white_check_mark"])
+        state["started"] = time.time()
     end = time.time() + LOOP_SECONDS
     while True:
         alerts = load_json(ALERTS_FILE, {"alerts": []}).get("alerts", [])
