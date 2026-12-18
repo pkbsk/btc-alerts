@@ -2,67 +2,67 @@
   "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
   "alerts": [
     {
-      "id": "2026-12-17-short-entry-47660",
+      "id": "2026-12-18-short-entry-47660",
       "type": "price",
       "op": ">",
       "value": 47660,
       "title": "Złóż teraz zlecenie: SHORT 47 800",
-      "note": "Cena 0,3% pod wejściem → Bybit Margin Sell, Limit, Price 47800, suwak 42% (≈875 USDC), TP 45800, SL 48800, GTC. Ryzyko ~22,7 USDC (5% salda), zysk na TP ~32 USDC (7,1%).",
+      "note": "Cena 0,3% pod wejściem → Bybit Margin Sell, Limit, Price 47800, suwak 42% (≈875 USDC), TP 45800, SL 48800, GTC. Ryzyko ~22,7 USDC (5% salda), zysk na TP ~32 USDC (7,1%). Sygnał z 17.12, ważny do 20.12.",
       "priority": 5,
-      "expires": "2026-12-18T05:30:00Z"
+      "expires": "2026-12-19T05:30:00Z"
     },
     {
-      "id": "2026-12-17-short-sl-48800",
+      "id": "2026-12-18-short-sl-48800",
       "type": "price",
       "op": ">",
       "value": 48800,
       "title": "SHORT 47 800: SL 48 800",
       "note": "SL trafiony → sprawdź zamknięcie pozycji; jeśli zlecenie nie wypełnione, anuluj je.",
       "priority": 5,
-      "expires": "2026-12-18T05:30:00Z"
+      "expires": "2026-12-19T05:30:00Z"
     },
     {
-      "id": "2026-12-17-short-tp-45800",
+      "id": "2026-12-18-short-tp-45800",
       "type": "price",
       "op": "<",
       "value": 45800,
       "title": "SHORT 47 800: TP 45 800",
-      "note": "TP trafiony → sprawdź zamknięcie (dotyczy tylko, gdy short był otwarty).",
+      "note": "TP trafiony → sprawdź zamknięcie (tylko gdy short był otwarty).",
       "priority": 4,
-      "expires": "2026-12-18T05:30:00Z"
+      "expires": "2026-12-19T05:30:00Z"
     },
     {
-      "id": "2026-12-17-price-below-42500",
+      "id": "2026-12-18-price-above-46500",
+      "type": "price",
+      "op": ">",
+      "value": 46500,
+      "title": "BTC powyżej 46 500",
+      "note": "Przebity szczyt 17.12 (46 454) → odbicie idzie pod opór 47 600–48 000, przygotuj się na alert shorta.",
+      "priority": 3,
+      "expires": "2026-12-19T05:30:00Z"
+    },
+    {
+      "id": "2026-12-18-price-below-42500",
       "type": "price",
       "op": "<",
       "value": 42500,
       "title": "BTC poniżej 42 500",
-      "note": "Retest dołka 16.12 → spot (papierowo) wejście 42 500; pod 42 400 zamknięciem 1h nie łap longów.",
+      "note": "Retest dołka 16.12 → spot (papierowo) wejście 42 500; zamknięcie 1h < 42 400 = nie łap longów.",
       "priority": 4,
-      "expires": "2026-12-18T05:30:00Z"
+      "expires": "2026-12-19T05:30:00Z"
     },
     {
-      "id": "2026-12-17-price-above-46200",
-      "type": "price",
-      "op": ">",
-      "value": 46200,
-      "title": "BTC powyżej 46 200",
-      "note": "Przebity szczyt 15.12 → odbicie przyspiesza, czekaj na opór 47 600–48 000 pod short.",
-      "priority": 3,
-      "expires": "2026-12-18T05:30:00Z"
-    },
-    {
-      "id": "2026-12-17-funding-below-m003",
+      "id": "2026-12-18-funding-above-003",
       "type": "funding",
-      "op": "<",
-      "value": -0.03,
-      "title": "Funding BTC poniżej −0,03%/8h",
-      "note": "Zatłoczone shorty → ryzyko short squeeze, wstrzymaj nowe shorty.",
+      "op": ">",
+      "value": 0.03,
+      "title": "Funding BTC powyżej 0,03%/8h",
+      "note": "Longi zatłoczone na odbiciu → sprzyja shortowi z oporu, nie otwieraj longów.",
       "priority": 3,
-      "expires": "2026-12-18T05:30:00Z"
+      "expires": "2026-12-19T05:30:00Z"
     },
     {
-      "id": "2026-12-17-oi-change-up8",
+      "id": "2026-12-18-oi-change-up8",
       "type": "oi_change",
       "hours": 4,
       "op": ">",
@@ -70,7 +70,7 @@
       "title": "OI BTC +8% w 4h",
       "note": "Szybki przyrost dźwigni → ryzyko kaskady likwidacji, ostrożnie z wejściami.",
       "priority": 3,
-      "expires": "2026-12-18T05:30:00Z"
+      "expires": "2026-12-19T05:30:00Z"
     },
     {
       "id": "move-3pct-1h",
