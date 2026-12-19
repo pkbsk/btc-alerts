@@ -2,75 +2,75 @@
   "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
   "alerts": [
     {
-      "id": "2026-12-18-short-entry-47660",
+      "id": "2026-12-19-short-entry-47660",
       "type": "price",
       "op": ">",
       "value": 47660,
       "title": "Złóż teraz zlecenie: SHORT 47 800",
       "note": "Cena 0,3% pod wejściem → Bybit Margin Sell, Limit, Price 47800, suwak 42% (≈875 USDC), TP 45800, SL 48800, GTC. Ryzyko ~22,7 USDC (5% salda), zysk na TP ~32 USDC (7,1%). Sygnał z 17.12, ważny do 20.12.",
       "priority": 5,
-      "expires": "2026-12-19T05:30:00Z"
+      "expires": "2026-12-20T05:30:00Z"
     },
     {
-      "id": "2026-12-18-short-sl-48800",
+      "id": "2026-12-19-short-sl-48800",
       "type": "price",
       "op": ">",
       "value": 48800,
       "title": "SHORT 47 800: SL 48 800",
       "note": "SL trafiony → sprawdź zamknięcie pozycji; jeśli zlecenie nie wypełnione, anuluj je.",
       "priority": 5,
-      "expires": "2026-12-19T05:30:00Z"
+      "expires": "2026-12-20T05:30:00Z"
     },
     {
-      "id": "2026-12-18-short-tp-45800",
+      "id": "2026-12-19-short-tp-45800",
       "type": "price",
       "op": "<",
       "value": 45800,
       "title": "SHORT 47 800: TP 45 800",
       "note": "TP trafiony → sprawdź zamknięcie (tylko gdy short był otwarty).",
       "priority": 4,
-      "expires": "2026-12-19T05:30:00Z"
+      "expires": "2026-12-20T05:30:00Z"
     },
     {
-      "id": "2026-12-18-price-above-46500",
+      "id": "2026-12-19-price-above-48700",
       "type": "price",
       "op": ">",
-      "value": 46500,
-      "title": "BTC powyżej 46 500",
-      "note": "Przebity szczyt 17.12 (46 454) → odbicie idzie pod opór 47 600–48 000, przygotuj się na alert shorta.",
-      "priority": 3,
-      "expires": "2026-12-19T05:30:00Z"
+      "value": 48700,
+      "title": "BTC powyżej 48 700",
+      "note": "Wybicie nad szczyt 13.12 → short 47 800 traci sens (anuluj, jeśli niewypełniony); czekaj na zamknięcie dnia > 48 700 i retest 48 100 pod LONG z mapy.",
+      "priority": 4,
+      "expires": "2026-12-20T05:30:00Z"
     },
     {
-      "id": "2026-12-18-price-below-42500",
+      "id": "2026-12-19-price-below-45600",
       "type": "price",
       "op": "<",
-      "value": 42500,
-      "title": "BTC poniżej 42 500",
-      "note": "Retest dołka 16.12 → spot (papierowo) wejście 42 500; zamknięcie 1h < 42 400 = nie łap longów.",
-      "priority": 4,
-      "expires": "2026-12-19T05:30:00Z"
+      "value": 45600,
+      "title": "BTC poniżej 45 600",
+      "note": "Powrót pod zamknięcie 18.12 → odbicie słabnie; obserwuj dołek 43 800, nie łap longa przed mapą 43 600.",
+      "priority": 3,
+      "expires": "2026-12-20T05:30:00Z"
     },
     {
-      "id": "2026-12-18-funding-above-003",
+      "id": "2026-12-19-funding-above-003",
       "type": "funding",
       "op": ">",
       "value": 0.03,
       "title": "Funding BTC powyżej 0,03%/8h",
-      "note": "Longi zatłoczone na odbiciu → sprzyja shortowi z oporu, nie otwieraj longów.",
+      "note": "Longi przegrzane po odbiciu → wspiera short przy oporze 47 800-48 000; nie otwieraj longów w górę.",
       "priority": 3,
-      "expires": "2026-12-19T05:30:00Z"
+      "expires": "2026-12-20T05:30:00Z"
     },
     {
-      "id": "2026-12-18-oi-change-up8",
+      "id": "2026-12-19-oi-change-up8",
       "type": "oi_change",
       "hours": 4,
       "op": ">",
       "value": 8,
       "title": "OI BTC +8% w 4h",
-      "note": "Szybki przyrost dźwigni → ryzyko kaskady likwidacji, ostrożnie z wejściami.",
+      "note": "Szybki napływ dźwigni → ryzyko gwałtownego ruchu i wybicia; sprawdź kierunek i funding przed złożeniem zlecenia.",
       "priority": 3,
-      "expires": "2026-12-19T05:30:00Z"
+      "expires": "2026-12-20T05:30:00Z"
     },
     {
       "id": "move-3pct-1h",
