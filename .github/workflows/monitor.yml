@@ -15,7 +15,7 @@ on:
         default: false
 
 concurrency:
-  group: btc-monitor
+  group: btc-monitor-test
   cancel-in-progress: false
 
 permissions:
@@ -47,7 +47,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GITHUB_TOKEN: ${{ github.token }}
-          LOOP_SECONDS: ${{ vars.LOOP_SECONDS || '20400' }}
+          LOOP_SECONDS: ${{ vars.LOOP_SECONDS || '60' }}
           CHECK_INTERVAL: ${{ vars.CHECK_INTERVAL || '60' }}
         run: python3 -u monitor.py
 
@@ -62,4 +62,4 @@ jobs:
         if: ${{ always() && !inputs.test }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/monitor.yml/dispatches" -f ref=main
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/monitor.yml/dispatches" -f ref=chain-test-done
