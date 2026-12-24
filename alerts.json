@@ -2,37 +2,37 @@
   "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
   "alerts": [
     {
-      "id": "2026-12-23-price-above-49500",
+      "id": "2026-12-24-price-above-49500",
       "type": "price",
       "op": ">",
       "value": 49500,
       "title": "BTC powyżej 49 500",
-      "note": "Wybicie szczytu 22.12 → nie shortuj; kolejny opór ok. 51 000. Czekaj na dzienne zamknięcie.",
+      "note": "Wybicie szczytu 22.12 (49 462) → nie shortuj; kolejny opór ok. 51 000. Czekaj na dzienne zamknięcie.",
       "priority": 4,
-      "expires": "2026-12-24T05:30:00Z"
+      "expires": "2026-12-25T05:30:00Z"
     },
     {
-      "id": "2026-12-23-price-below-45600",
+      "id": "2026-12-24-price-below-46050",
       "type": "price",
       "op": "<",
-      "value": 45600,
-      "title": "BTC poniżej 45 600",
-      "note": "Cena wróciła do bazy wybicia z 22.12 → obserwuj reakcję, nie łap longa bez odbicia.",
+      "value": 46050,
+      "title": "BTC poniżej 46 050",
+      "note": "Pękł dołek 23.12 (46 094) → możliwy test bazy wybicia 45 500-45 600; nie łap longa bez godzinowego zamknięcia z powrotem nad poziomem.",
       "priority": 4,
-      "expires": "2026-12-24T05:30:00Z"
+      "expires": "2026-12-25T05:30:00Z"
     },
     {
-      "id": "2026-12-23-price-below-44400",
+      "id": "2026-12-24-price-below-44400",
       "type": "price",
       "op": "<",
       "value": 44400,
       "title": "BTC poniżej 44 400",
-      "note": "Całe wybicie zanegowane → możliwy test 43 800 i 42 600 (papierowy spot); nie goń shorta.",
+      "note": "Całe wybicie z 22.12 zanegowane → możliwy test 43 800 i niżej; nie goń shorta.",
       "priority": 4,
-      "expires": "2026-12-24T05:30:00Z"
+      "expires": "2026-12-25T05:30:00Z"
     },
     {
-      "id": "2026-12-23-rsi-1h-above-75",
+      "id": "2026-12-24-rsi-1h-above-75",
       "type": "rsi",
       "interval": "1h",
       "op": ">",
@@ -40,18 +40,18 @@
       "title": "RSI 1h BTC powyżej 75",
       "note": "Krótkoterminowe przegrzanie → nie goń longa, poczekaj na cofnięcie.",
       "priority": 3,
-      "expires": "2026-12-24T05:30:00Z"
+      "expires": "2026-12-25T05:30:00Z"
     },
     {
-      "id": "2026-12-23-oi-jump-5",
+      "id": "2026-12-24-oi-jump-5",
       "type": "oi_change",
       "hours": 4,
       "op": ">",
       "value": 5,
       "title": "OI BTC +5% w 4h",
-      "note": "Szybki przyrost dźwigni → możliwy duży ruch; nie wchodź w pośpiechu.",
+      "note": "Szybki przyrost dźwigni przy świątecznej płynności → możliwy duży ruch; nie wchodź w pośpiechu.",
       "priority": 3,
-      "expires": "2026-12-24T05:30:00Z"
+      "expires": "2026-12-25T05:30:00Z"
     },
     {
       "id": "move-3pct-1h",
