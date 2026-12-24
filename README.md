@@ -1,6 +1,6 @@
 # btc-alerts
 
-Monitor alertów BTC uruchamiany przez GitHub Actions co 5 minut (w każdym przebiegu sprawdza rynek co ~60 s).
+Monitor alertów BTC uruchamiany przez GitHub Actions w ciągłej pętli: przebieg sprawdza rynek co ~60 s przez ok. 5 h 40 min i sam uruchamia następny.
 Powiadomienia przychodzą na telefon przez aplikację [ntfy](https://ntfy.sh); temat jest w sekrecie `NTFY_TOPIC`.
 
 - `alerts.json` – lista alertów (zarządza nią Claude; typy opisane w polu `_help`).

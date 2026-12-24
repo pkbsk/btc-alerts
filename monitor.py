@@ -15,6 +15,10 @@ from datetime import datetime, timezone
 HL = "https://api.hyperliquid.xyz/info"
 GEMINI = "https://api.gemini.com/v1/pubticker/btcusd"
 ALERTS_FILE = os.environ.get("ALERTS_FILE", "alerts.json")
+# Przy długiej pętli czytamy alerts.json z gałęzi main co sprawdzenie, żeby
+# zmiany z porannego raportu działały od razu, a nie od następnego przebiegu.
+GITHUB_REPO = os.environ.get("GITHUB_REPOSITORY", "")
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 STATE_FILE = os.environ.get("STATE_FILE", "state.json")
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
@@ -141,6 +145,20 @@ def evaluate(alert, m, state):
     raise ValueError(f"nieznany typ alertu: {t}")
 
 
+def load_alerts():
+    if GITHUB_REPO and GITHUB_TOKEN:
+        url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{ALERTS_FILE}?ref=main"
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {GITHUB_TOKEN}",
+                                                   "Accept": "application/vnd.github.raw+json",
+                                                   "User-Agent": "btc-alerts-monitor"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return json.loads(r.read()).get("alerts", [])
+        except Exception as e:
+            print(f"Fetching {ALERTS_FILE} from main failed ({e}), using local copy")
+    return load_json(ALERTS_FILE, {"alerts": []}).get("alerts", [])
+
+
 def load_json(path, default):
     try:
         with open(path) as f:
@@ -213,7 +231,7 @@ def main():
         state["started"] = time.time()
     end = time.time() + LOOP_SECONDS
     while True:
-        alerts = load_json(ALERTS_FILE, {"alerts": []}).get("alerts", [])
+        alerts = load_alerts()
         check_once(alerts, state)
         with open(STATE_FILE, "w") as f:
             json.dump(state, f)

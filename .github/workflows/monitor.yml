@@ -1,8 +1,12 @@
 name: BTC alerts monitor
 
+# Harmonogram GitHuba w praktyce odpala się co kilka godzin, więc jeden przebieg
+# sprawdza rynek co ~60 s przez ok. 5 h 40 min, a na końcu sam uruchamia następny
+# (workflow_dispatch). Cron co godzinę tylko wznawia łańcuch, gdyby się przerwał;
+# concurrency pilnuje, żeby naraz działał jeden przebieg.
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       test:
@@ -16,11 +20,12 @@ concurrency:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -41,9 +46,10 @@ jobs:
         if: ${{ !inputs.test }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          LOOP_SECONDS: ${{ vars.LOOP_SECONDS || '270' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          LOOP_SECONDS: ${{ vars.LOOP_SECONDS || '20400' }}
           CHECK_INTERVAL: ${{ vars.CHECK_INTERVAL || '60' }}
-        run: python3 monitor.py
+        run: python3 -u monitor.py
 
       - name: Save state
         if: ${{ always() && !inputs.test }}
@@ -51,3 +57,9 @@ jobs:
         with:
           path: state.json
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Start next run
+        if: ${{ always() && !inputs.test }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/monitor.yml/dispatches" -f ref=main
