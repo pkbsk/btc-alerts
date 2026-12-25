@@ -2,56 +2,76 @@
   "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
   "alerts": [
     {
-      "id": "2026-12-24-price-above-49500",
+      "id": "2026-12-25-place-long-47900",
       "type": "price",
-      "op": ">",
-      "value": 49500,
-      "title": "BTC powyżej 49 500",
-      "note": "Wybicie szczytu 22.12 (49 462) → nie shortuj; kolejny opór ok. 51 000. Czekaj na dzienne zamknięcie.",
-      "priority": 4,
-      "expires": "2026-12-25T05:30:00Z"
+      "op": "<",
+      "value": 48045,
+      "title": "Złóż teraz zlecenie: LONG 47 900",
+      "note": "Cena 0,3% nad wejściem → Margin Buy, Limit, Price 47 900, 41,9% suwaka (≈ 1 836 USDC), TP 49 900, SL 46 900, GTC. Ryzyko 5% salda, zysk ok. 7,1% po opłatach. Jeśli cena jest już pod 47 300, nie składaj.",
+      "priority": 5,
+      "expires": "2026-12-26T05:30:00Z"
     },
     {
-      "id": "2026-12-24-price-below-46050",
+      "id": "2026-12-25-sl-long-46900",
+      "type": "price",
+      "op": "<",
+      "value": 46900,
+      "title": "SL longa 46 900",
+      "note": "Long 47 900 zatrzymany na SL → sprawdź, czy pozycja jest zamknięta; nie otwieraj ponownie dziś.",
+      "priority": 5,
+      "expires": "2026-12-26T05:30:00Z"
+    },
+    {
+      "id": "2026-12-25-price-above-50500",
+      "type": "price",
+      "op": ">",
+      "value": 50500,
+      "title": "BTC powyżej 50 500",
+      "note": "Przebite 50 000 i zamknięcie z 9.12 (50 466) → nie shortuj i nie goń; kolejny opór 52 420. Long 47 900 może się nie wypełnić.",
+      "priority": 4,
+      "expires": "2026-12-26T05:30:00Z"
+    },
+    {
+      "id": "2026-12-25-price-below-46050",
       "type": "price",
       "op": "<",
       "value": 46050,
       "title": "BTC poniżej 46 050",
-      "note": "Pękł dołek 23.12 (46 094) → możliwy test bazy wybicia 45 500-45 600; nie łap longa bez godzinowego zamknięcia z powrotem nad poziomem.",
+      "note": "Pękł dołek 23.12 (46 094) → wybicie zanegowane, możliwy test 45 600 i 44 400; nie łap longa bez odbicia.",
       "priority": 4,
-      "expires": "2026-12-25T05:30:00Z"
+      "expires": "2026-12-26T05:30:00Z"
     },
     {
-      "id": "2026-12-24-price-below-44400",
-      "type": "price",
-      "op": "<",
-      "value": 44400,
-      "title": "BTC poniżej 44 400",
-      "note": "Całe wybicie z 22.12 zanegowane → możliwy test 43 800 i niżej; nie goń shorta.",
-      "priority": 4,
-      "expires": "2026-12-25T05:30:00Z"
-    },
-    {
-      "id": "2026-12-24-rsi-1h-above-75",
+      "id": "2026-12-25-rsi-1h-above-75",
       "type": "rsi",
       "interval": "1h",
       "op": ">",
       "value": 75,
       "title": "RSI 1h BTC powyżej 75",
-      "note": "Krótkoterminowe przegrzanie → nie goń longa, poczekaj na cofnięcie.",
+      "note": "Krótkoterminowe przegrzanie → nie goń longa, czekaj na cofnięcie do 47 900.",
       "priority": 3,
-      "expires": "2026-12-25T05:30:00Z"
+      "expires": "2026-12-26T05:30:00Z"
     },
     {
-      "id": "2026-12-24-oi-jump-5",
+      "id": "2026-12-25-funding-above-003",
+      "type": "funding",
+      "op": ">",
+      "value": 0.03,
+      "title": "Funding BTC powyżej 0,03%/8h",
+      "note": "Longi się tłoczą → rośnie ryzyko wypłukania; nie zwiększaj pozycji long.",
+      "priority": 3,
+      "expires": "2026-12-26T05:30:00Z"
+    },
+    {
+      "id": "2026-12-25-oi-jump-5",
       "type": "oi_change",
       "hours": 4,
       "op": ">",
       "value": 5,
       "title": "OI BTC +5% w 4h",
-      "note": "Szybki przyrost dźwigni przy świątecznej płynności → możliwy duży ruch; nie wchodź w pośpiechu.",
+      "note": "Szybki przyrost dźwigni przy świątecznej płynności → możliwy duży ruch; nie wchodź w pośpiechu, pilnuj SL.",
       "priority": 3,
-      "expires": "2026-12-25T05:30:00Z"
+      "expires": "2026-12-26T05:30:00Z"
     },
     {
       "id": "move-3pct-1h",
