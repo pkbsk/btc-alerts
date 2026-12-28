@@ -2,76 +2,76 @@
   "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
   "alerts": [
     {
-      "id": "2026-12-27-place-long-47900",
+      "id": "2026-12-28-place-long-47900",
       "type": "price",
       "op": "<",
       "value": 48045,
-      "title": "Złóż teraz zlecenie: LONG 47 900",
-      "note": "Cena 0,3% nad wejściem → Margin Buy, Limit, Price 47 900, 41,9% suwaka (≈ 1 836 USDC), TP 49 900, SL 46 900, GTC. Ryzyko 5% salda, zysk ok. 7,1% po opłatach. Sygnał ważny do 28.12 ok. 6:30. Jeśli cena jest już pod 47 300, nie składaj.",
+      "title": "Złóż teraz zlecenie: LONG 47 900 (ważne tylko do 7:00)",
+      "note": "Cena 0,3% nad wejściem → Margin Buy, Limit, Price 47 900, 41,9% suwaka (≈ 1 836 USDC), TP 49 900, SL 46 900, GTC. Ryzyko 5% salda, zysk ok. 7,1% po opłatach. Sygnał wygasa 28.12 o 7:00: bez wejścia do tej pory anuluj zlecenie. Jeśli cena jest już pod 47 300, nie składaj.",
       "priority": 5,
-      "expires": "2026-12-28T05:30:00Z"
+      "expires": "2026-12-28T06:00:00Z"
     },
     {
-      "id": "2026-12-27-sl-long-46900",
+      "id": "2026-12-28-sl-long-46900",
       "type": "price",
       "op": "<",
       "value": 46900,
-      "title": "SL longa 46 900",
-      "note": "Long 47 900 zatrzymany na SL → sprawdź, czy pozycja jest zamknięta; nie otwieraj ponownie dziś.",
+      "title": "BTC < 46 900: SL longa, utrata SMA20",
+      "note": "Jeśli long 47 900 wszedł przed 7:00 → SL, sprawdź, czy pozycja jest zamknięta. Bez pozycji → nie łap longa, kolejne wsparcia 46 490 i 46 090.",
       "priority": 5,
-      "expires": "2026-12-28T05:30:00Z"
+      "expires": "2026-12-29T05:30:00Z"
     },
     {
-      "id": "2026-12-27-price-above-50450",
+      "id": "2026-12-28-tp-long-49900",
       "type": "price",
       "op": ">",
-      "value": 50450,
-      "title": "BTC przy oporze 50 466–50 644",
-      "note": "Drugi test szczytu z 25.12 → nie kupuj na górze. Godzinowe zamknięcie > 50 700: nie shortuj, kolejny opór 52 420. Powrót pod 50 400: możliwe odrzucenie (scenariusz, nie sygnał).",
-      "priority": 4,
-      "expires": "2026-12-28T05:30:00Z"
+      "value": 49900,
+      "title": "BTC > 49 900: TP longa, strefa oporu",
+      "note": "Jeśli long 47 900 wszedł przed 7:00 → TP, sprawdź, czy pozycja jest zamknięta. Bez pozycji → nie kupuj pod oporem 50 000–50 644.",
+      "priority": 5,
+      "expires": "2026-12-29T05:30:00Z"
     },
     {
-      "id": "2026-12-27-price-below-46050",
+      "id": "2026-12-28-price-above-50700",
       "type": "price",
-      "op": "<",
-      "value": 46050,
-      "title": "BTC poniżej 46 050",
-      "note": "Pękł dołek 23.12 (46 094) → wybicie zanegowane, możliwy test 45 600 i 44 400; nie łap longa bez odbicia.",
+      "op": ">",
+      "value": 50700,
+      "title": "BTC > 50 700: wybicie nad szczyt 25.12",
+      "note": "Szczyt 50 644 przebity → nie shortuj, kolejny opór 52 420. Longa rozważ dopiero na retest 50 000–50 300.",
       "priority": 4,
-      "expires": "2026-12-28T05:30:00Z"
+      "expires": "2026-12-29T05:30:00Z"
     },
     {
-      "id": "2026-12-27-rsi1h-above-75",
+      "id": "2026-12-28-rsi1h-below-20",
       "type": "rsi",
       "interval": "1h",
-      "op": ">",
-      "value": 75,
-      "title": "RSI 1h BTC powyżej 75",
-      "note": "Krótkoterminowe wykupienie przy cienkiej weekendowej płynności → nie goń longa, czekaj na cofnięcie.",
+      "op": "<",
+      "value": 20,
+      "title": "RSI 1h BTC poniżej 20",
+      "note": "Silne krótkoterminowe wyprzedanie → nie shortuj w dołku, poczekaj na odbicie.",
       "priority": 3,
-      "expires": "2026-12-28T05:30:00Z"
+      "expires": "2026-12-29T05:30:00Z"
     },
     {
-      "id": "2026-12-27-funding-above-003",
+      "id": "2026-12-28-funding-above-003",
       "type": "funding",
       "op": ">",
       "value": 0.03,
       "title": "Funding BTC powyżej 0,03%/8h",
       "note": "Longi się tłoczą → rośnie ryzyko wypłukania; nie zwiększaj pozycji long.",
       "priority": 3,
-      "expires": "2026-12-28T05:30:00Z"
+      "expires": "2026-12-29T05:30:00Z"
     },
     {
-      "id": "2026-12-27-oi-jump-5",
+      "id": "2026-12-28-oi-jump-5",
       "type": "oi_change",
       "hours": 4,
       "op": ">",
       "value": 5,
       "title": "OI BTC +5% w 4h",
-      "note": "Szybki przyrost dźwigni przy weekendowej płynności → możliwy duży ruch; nie wchodź w pośpiechu, pilnuj SL.",
+      "note": "Szybki przyrost dźwigni przy świątecznej płynności → możliwy duży ruch; nie wchodź w pośpiechu, pilnuj SL.",
       "priority": 3,
-      "expires": "2026-12-28T05:30:00Z"
+      "expires": "2026-12-29T05:30:00Z"
     },
     {
       "id": "move-3pct-1h",
