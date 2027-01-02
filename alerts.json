@@ -2,55 +2,54 @@
   "_help": "Typy: price (op, value USD), move (minutes, value % w obie strony), rsi (interval 5m/15m/1h/4h/1d, op, value), funding (op, value %/8h), oi (op, value BTC), oi_change (hours, op, value %). Opcjonalnie: note, title, priority 1-5, repeat + cooldown_min, expires (ISO UTC), active.",
   "alerts": [
     {
-      "id": "2027-01-01-price-above-50300",
+      "id": "2027-01-02-price-above-47400",
       "type": "price",
       "op": ">",
-      "value": 50300,
-      "title": "BTC > 50 300: powrót do strefy oporu",
-      "note": "Cena wraca pod szczyty z 25 i 27.12 (50 380–50 665) → nie kupuj w oporze. Poczekaj na godzinowe zamknięcie: > 50 665 oznacza ponowne wybicie, odrzucenie daje scenariusz shorta (SL 51 850). To nie jest sygnał testu.",
+      "value": 47400,
+      "title": "BTC > 47 400: retest utraconej bazy",
+      "note": "Cena wraca pod 47 450–47 850 → nie kupuj w oporze. Short rozważ tylko, gdy godzina zamknie się z powrotem < 47 450 (SL 48 250). To nie jest sygnał testu.",
       "priority": 4,
-      "expires": "2027-01-02T05:30:00Z"
+      "expires": "2027-01-03T05:30:00Z"
     },
     {
-      "id": "2027-01-01-price-below-48850",
+      "id": "2027-01-02-price-above-47950",
+      "type": "price",
+      "op": ">",
+      "value": 47950,
+      "title": "BTC > 47 950: powrót do zakresu",
+      "note": "Cena z powrotem nad utraconą bazą → nie otwieraj shorta. Long też nie od razu: w historii takie powroty trafiały tylko w 11–34% przypadków.",
+      "priority": 3,
+      "expires": "2027-01-03T05:30:00Z"
+    },
+    {
+      "id": "2027-01-02-price-below-46350",
       "type": "price",
       "op": "<",
-      "value": 48850,
-      "title": "BTC < 48 850: dołek z 31.12 przebity",
-      "note": "Spadek się przedłuża → nie łap longa. Kolejne wsparcia: 48 170 i 47 660–47 720.",
+      "value": 46350,
+      "title": "BTC < 46 350: nowy dołek spadku",
+      "note": "Dołek z 2.01 przebity → nie łap longa. Kolejne wsparcia: 46 138 i 45 600.",
       "priority": 4,
-      "expires": "2027-01-02T05:30:00Z"
+      "expires": "2027-01-03T05:30:00Z"
     },
     {
-      "id": "2027-01-01-price-below-47850",
+      "id": "2027-01-02-price-below-45650",
       "type": "price",
       "op": "<",
-      "value": 47850,
-      "title": "BTC < 47 850: test bazy zakresu",
-      "note": "Cena przy dolnej krawędzi zakresu (47 660–47 850) → long rozważ dopiero po godzinowym zamknięciu z powrotem > 47 900. Zamknięcie < 47 600 oznacza wybicie w dół. To nie jest sygnał testu.",
+      "value": 45650,
+      "title": "BTC < 45 650: test bazy z 22.12",
+      "note": "Mocniejsze wsparcie 45 500–45 600 → long rozważ dopiero po godzinowym zamknięciu z powrotem > 45 600 (SL 44 400). To nie jest sygnał testu.",
       "priority": 4,
-      "expires": "2027-01-02T05:30:00Z"
+      "expires": "2027-01-03T05:30:00Z"
     },
     {
-      "id": "2027-01-01-funding-below-minus-001",
+      "id": "2027-01-02-funding-below-minus-0015",
       "type": "funding",
       "op": "<",
-      "value": -0.01,
-      "title": "Funding BTC poniżej −0,01%/8h",
+      "value": -0.015,
+      "title": "Funding BTC poniżej −0,015%/8h",
       "note": "Shorty się tłoczą → rośnie ryzyko wyciśnięcia w górę; nie otwieraj nowego shorta.",
       "priority": 3,
-      "expires": "2027-01-02T05:30:00Z"
-    },
-    {
-      "id": "2027-01-01-oi-jump-5",
-      "type": "oi_change",
-      "hours": 4,
-      "op": ">",
-      "value": 5,
-      "title": "OI BTC +5% w 4h",
-      "note": "Szybki przyrost dźwigni przy świątecznej płynności → większe ryzyko gwałtownego ruchu; poczekaj na godzinowe zamknięcie, zanim wejdziesz.",
-      "priority": 3,
-      "expires": "2027-01-02T05:30:00Z"
+      "expires": "2027-01-03T05:30:00Z"
     },
     {
       "id": "move-3pct-1h",
